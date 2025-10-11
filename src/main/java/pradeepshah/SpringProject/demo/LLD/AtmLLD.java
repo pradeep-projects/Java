@@ -223,7 +223,7 @@ public class AtmLLD {
     /*---------------------- Context Class ----------------------*/
     static class ATM {
         private ATMState currentState;
-        private AtmBalance atmBalance;
+        private  AtmBalance atmBalance;
 
         public ATM(AtmBalance atmBalance) {
             this.atmBalance = atmBalance;

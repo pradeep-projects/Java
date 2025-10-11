@@ -6,6 +6,8 @@ import org.springframework.util.comparator.Comparators;
 import pradeepshah.SpringProject.demo.Config.LoggerConfig;
 
 import java.util.*;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -343,6 +345,61 @@ public class PracticeStreamApi {
         List<Double> top3 = employeeList.stream().map(employee -> employee.salary)
                 .sorted(Comparator.reverseOrder()).limit(3).toList();
         System.out.println("Top 3 highest Salary: " + top3);
+
+        // important questions
+        List<String> list = Arrays.asList("apple", "banana", "apple", "orange", "banana", "apple");
+
+        Map<String, Long> map = list.stream()
+                .collect(Collectors.groupingBy(word -> word, Collectors.counting()));
+
+        Map<String, Long> map2 = list.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+
+        System.out.println(map);
+
+        Set<Integer> duplicates = Stream.of(1, 2, 3, 4, 5, 2, 3, 6)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .filter(e -> e.getValue() > 1)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
+        Set<Integer> nonDuplicates = Stream.of(1, 2, 3, 4, 5, 2, 3, 6)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .filter(entry -> entry.getValue() == 1)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
+
+        // Use Stream API to:
+        //
+        //Group transactions by city
+        //
+        //Calculate total transaction amount per city
+//        Map<String, Double> totalByCity = list.stream()
+//                .collect(Collectors.groupingBy(
+//                        Transaction::getCity,
+//                        Collectors.summingDouble(Transaction::getAmount)
+//                ));
+
+
+
+
+    }
+    public void reusableStream(){
+        /**
+         * You cannot reuse the same Stream,
+         * but you can make the pipeline reusable by wrapping the stream creation logic in a Supplier:
+         */
+
+        Supplier<Stream<String>> streamSupplier =
+                () -> Stream.of("apple", "banana", "papaya").filter(s -> s.length() > 5);
+
+        // Each call gives a fresh stream
+        long count = streamSupplier.get().count(); // streamSupplier.get() always creates a new stream instance,     // ✅ works
+        List<String> list = streamSupplier.get().toList();
+
 
     }
 }
